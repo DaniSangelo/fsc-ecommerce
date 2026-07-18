@@ -1,11 +1,8 @@
 import { FunctionComponent } from "react"
+import Header from "./components/header/header.component"
 
-interface AppProps {
-  message?: string
-}
-
-const App: FunctionComponent<AppProps> = ({ message }) => {
-  return <h1> Hello, world! {message} </h1>
+const App: FunctionComponent = () => {
+  return (<Header />)
 }
 
 export default App
