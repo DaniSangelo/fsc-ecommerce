@@ -1,4 +1,5 @@
 import CustomButton from "../../components/custom-button/custom-button.component"
+import CustomInput from "../../components/custom-input/custom-input.component"
 import Header from "../../components/header/header.component"
 import { LoginContainer, LoginContent, LoginHeadline, LoginInputContainer, LoginSubtitle } from "./login.styles"
 import { BsGoogle } from "react-icons/bs"
@@ -19,10 +20,12 @@ const Login = () => {
           </CustomButton>
           <LoginSubtitle>Ou entre com seu e-mail</LoginSubtitle>
           <LoginInputContainer>
-            {/* Emailinput */}
+            <p>E-mail</p>
+            <CustomInput placeholder="Digite seu e-mail" />
           </LoginInputContainer>
           <LoginInputContainer>
-            {/* Passwordinput */}
+            <p>Senha</p>
+            <CustomInput placeholder="Digite sua senha" />
           </LoginInputContainer>
           <CustomButton startIcon={<LoginIcon size={15} />}>
             Entrar
