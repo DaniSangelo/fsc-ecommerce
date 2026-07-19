@@ -10,9 +10,13 @@ import validator from 'validator'
 
 const GoogleIcon = BsGoogle as React.ComponentType<{ size?: number }>;
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
+interface LoginForm {
+  email: string;
+  senha: string;
+}
 
 const Login = () => {
-  const { formState: { errors }, handleSubmit, register } = useForm({
+  const { formState: { errors }, handleSubmit, register } = useForm<LoginForm>({
     mode: "onSubmit",
   })
   const handleSubmitClick = (data: unknown) => {
@@ -42,10 +46,10 @@ const Login = () => {
           </LoginInputContainer>
           <LoginInputContainer>
             <p>Senha</p>
-            <CustomInput {...register('password', { required: true })} hasError={!!errors?.password} placeholder="Digite sua senha" />
-            {errors?.password?.type === 'required' && <InputErrorMessage> Senha é obrigatória</InputErrorMessage>}
+            <CustomInput type='senha' {...register('senha', { required: true })} hasError={!!errors?.senha} placeholder="Digite sua senha" />
+            {errors?.senha?.type === 'required' && <InputErrorMessage> Senha é obrigatória</InputErrorMessage>}
           </LoginInputContainer>
-          <CustomButton startIcon={<LoginIcon size={15} />} onClick={() => handleSubmit(handleSubmitClick)()}>
+          <CustomButton startIcon={<LoginIcon size={15} />} type="submit" onClick={() => handleSubmit(handleSubmitClick)()}>
             Entrar
           </CustomButton>
         </LoginContent>

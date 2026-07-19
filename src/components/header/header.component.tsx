@@ -10,13 +10,17 @@ const Header = () => {
     navigate('/login')
   }
 
+  const handleSignUpClick = () => {
+    navigate('/signup')
+  }
+
   return (
     <HeaderContainer>
       <HeaderTitle>CLUB CLOTHING</HeaderTitle>
       <HeaderItems>
         <HeaderItem>Explorar</HeaderItem>
         <HeaderItem onClick={handleLoginClick}>Login</HeaderItem>
-        <HeaderItem>Criar conta</HeaderItem>
+        <HeaderItem onClick={handleSignUpClick}>Criar conta</HeaderItem>
         <HeaderItem>
           <CartIcon size={25} />
           <p style={{ marginLeft: 5 }}>5</p>
