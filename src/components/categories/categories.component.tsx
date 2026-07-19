@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import './categories.styles.css'
 import Category from '../../types/category.type';
 import CategoryItem from '../category-item/category-item.component';
+import { CategoriesContainer, CategoriesContent } from './category.styles';
 
 const Categories = () => {
   const [categories, setCategories] = React.useState<Category[]>([]);
@@ -50,15 +50,15 @@ const Categories = () => {
     fetchCategories()
   }, [])
   return (
-    <div className="categories-container">
-      <div className="categories-content">
+    <CategoriesContainer>
+      <CategoriesContent>
         {categories.map((category) => {
           return <div key={category.id}>
             <CategoryItem category={category} />
           </div>
         })}
-      </div>
-    </div>
+      </CategoriesContent>
+    </CategoriesContainer>
   );
 }
 
