@@ -6,7 +6,7 @@ import { SignUpContainer, SignUpContent, SignUpHeadline, SignUpInputContainer } 
 import { FiLogIn } from "react-icons/fi"
 import validator from 'validator'
 import InputErrorMessage from "../../components/input-error-message/input-error-message.component";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { AuthError, AuthErrorCodes, createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../../config/firebase.config";
 import { addDoc, collection } from "firebase/firestore";
 
@@ -20,7 +20,7 @@ interface SignUpForm {
 }
 
 const SignUp = () => {
-  const { register, formState: { errors }, handleSubmit, watch } = useForm<SignUpForm>({
+  const { register, formState: { errors }, handleSubmit, watch, setError } = useForm<SignUpForm>({
     mode: "onSubmit",
   })
 
@@ -34,7 +34,10 @@ const SignUp = () => {
         lastName: data.lastName,
       })
     } catch (error) {
-      console.log(error)
+      const _error = error as AuthError
+      if (_error.code === AuthErrorCodes.EMAIL_EXISTS) {
+        return setError('email', { type: 'alreadyInUse', message: "Este email já está sendo utilizado" })
+      }
     }
   }
 
@@ -61,15 +64,17 @@ const SignUp = () => {
             <CustomInput hasError={!!errors.email} {...register('email', { required: true, validate: (value) => { return validator.isEmail(value) } })} />
             {errors?.email?.type === 'required' && <InputErrorMessage> E-mail é obrigatório </InputErrorMessage>}
             {errors?.email?.type === 'validate' && <InputErrorMessage> E-mail inválido </InputErrorMessage>}
+            {errors?.email?.type === 'alreadyInUse' && <InputErrorMessage> {errors?.email?.message} </InputErrorMessage>}
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Senha</p>
-            <CustomInput hasError={!!errors.password} {...register('password', { required: true, })} type='password' />
+            <CustomInput hasError={!!errors.password} {...register('password', { required: true, minLength: 6 })} type='password' />
             {errors?.password?.type === 'required' && <InputErrorMessage> Senha é obrigatório </InputErrorMessage>}
+            {errors?.password?.type === 'minLength' && <InputErrorMessage> Senha precisa ter no mínimo seis caracteres </InputErrorMessage>}
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Confirme sua senha</p>
-            <CustomInput hasError={!!errors.confirmPassword} {...register('confirmPassword', { required: true, validate: (value) => { return value === watchPassword } })} type='password' />
+            <CustomInput hasError={!!errors.confirmPassword} {...register('confirmPassword', { required: true, minLength: 6, validate: (value) => { return value === watchPassword } })} type='password' />
             {errors?.confirmPassword?.type === 'required' && <InputErrorMessage> Confirmação de senha é obrigatória </InputErrorMessage>}
             {errors?.confirmPassword?.type === 'validate' && <InputErrorMessage> Senhas informadas não são iguais </InputErrorMessage>}
           </SignUpInputContainer>
