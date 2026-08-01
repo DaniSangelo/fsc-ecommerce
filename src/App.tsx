@@ -7,6 +7,7 @@ import { onAuthStateChanged } from "firebase/auth"
 import { auth, db } from "./config/firebase.config"
 import { UserContext } from "./contexts/user.context"
 import { collection, getDocs, query, where } from "firebase/firestore"
+import { userConverter } from "./mapper/firestore.converter"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
@@ -21,7 +22,7 @@ const App: FunctionComponent = () => {
 
     const isSigningIn = !isAuthenticated && user
     if (isSigningIn) {
-      const querySnapshot = await getDocs(query(collection(db, 'users'), where('id', '==', user.uid)))
+      const querySnapshot = await getDocs(query(collection(db, 'users').withConverter(userConverter), where('id', '==', user.uid)))
       const userFromFirestore = querySnapshot.docs[0]?.data()
       loginUser(userFromFirestore as any)
       return setIsInitializing(false)
