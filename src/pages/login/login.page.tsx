@@ -7,21 +7,29 @@ import { FiLogIn } from "react-icons/fi"
 import { useForm } from 'react-hook-form'
 import InputErrorMessage from "../../components/input-error-message/input-error-message.component"
 import validator from 'validator'
+import { AuthError, AuthErrorCodes, signInWithEmailAndPassword } from "firebase/auth"
+import { auth } from "../../config/firebase.config"
 
 const GoogleIcon = BsGoogle as React.ComponentType<{ size?: number }>;
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
 interface LoginForm {
   email: string;
-  senha: string;
+  password: string;
 }
 
 const Login = () => {
-  const { formState: { errors }, handleSubmit, register } = useForm<LoginForm>({
+  const { formState: { errors }, handleSubmit, register, setError } = useForm<LoginForm>({
     mode: "onSubmit",
   })
-  const handleSubmitClick = (data: unknown) => {
-    console.log(data)
-    console.log(errors)
+  const handleSubmitClick = async (data: LoginForm) => {
+    try {
+      await signInWithEmailAndPassword(auth, data.email, data.password)
+    } catch (error) {
+      const _error = error as AuthError
+      if (_error.code === AuthErrorCodes.INVALID_LOGIN_CREDENTIALS) {
+        return setError('password', { type: 'invalidCredentials', message: 'Credenciais inválidas' })
+      }
+    }
   }
 
   return (
@@ -43,11 +51,13 @@ const Login = () => {
             })} hasError={!!errors?.email} placeholder="Digite seu e-mail" />
             {errors?.email?.type === 'required' && <InputErrorMessage> E-mail é obrigatório </InputErrorMessage>}
             {errors?.email?.type === 'validate' && <InputErrorMessage> E-mail inválido </InputErrorMessage>}
+            {errors?.password?.type === 'invalidCredentials' && <InputErrorMessage> {errors?.password?.message} </InputErrorMessage>}
           </LoginInputContainer>
           <LoginInputContainer>
             <p>Senha</p>
-            <CustomInput type='senha' {...register('senha', { required: true })} hasError={!!errors?.senha} placeholder="Digite sua senha" />
-            {errors?.senha?.type === 'required' && <InputErrorMessage> Senha é obrigatória</InputErrorMessage>}
+            <CustomInput type='password' {...register('password', { required: true })} hasError={!!errors?.password} placeholder="Digite sua senha" />
+            {errors?.password?.type === 'required' && <InputErrorMessage> Senha é obrigatória</InputErrorMessage>}
+            {errors?.password?.type === 'invalidCredentials' && <InputErrorMessage> {errors?.password?.message} </InputErrorMessage>}
           </LoginInputContainer>
           <CustomButton startIcon={<LoginIcon size={15} />} type="submit" onClick={() => handleSubmit(handleSubmitClick)()}>
             Entrar
