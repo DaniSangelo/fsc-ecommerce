@@ -10,9 +10,10 @@ import validator from 'validator'
 import { AuthError, AuthErrorCodes, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth"
 import { auth, db, googleProvider } from "../../config/firebase.config"
 import { addDoc, collection, getDocs, query, where } from "firebase/firestore"
-import { useContext, useEffect } from "react"
+import { useContext, useEffect, useState } from "react"
 import { UserContext } from "../../contexts/user.context"
 import { useNavigate } from "react-router-dom"
+import Loading from "../../components/loading/loading.component"
 
 const GoogleIcon = BsGoogle as React.ComponentType<{ size?: number }>;
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
@@ -22,6 +23,7 @@ interface LoginForm {
 }
 
 const Login = () => {
+  const [isLoading, setIsLoading] = useState(false)
   const { formState: { errors }, handleSubmit, register, setError } = useForm<LoginForm>({
     mode: "onSubmit",
   })
@@ -34,17 +36,21 @@ const Login = () => {
 
   const handleSubmitClick = async (data: LoginForm) => {
     try {
+      setIsLoading(true)
       await signInWithEmailAndPassword(auth, data.email, data.password)
     } catch (error) {
       const _error = error as AuthError
       if (_error.code === AuthErrorCodes.INVALID_LOGIN_CREDENTIALS) {
         return setError('password', { type: 'invalidCredentials', message: 'Credenciais inválidas' })
       }
+    } finally {
+      setIsLoading(false);
     }
   }
 
   const handleSignInWithGoogleClick = async () => {
     try {
+      setIsLoading(true)
       const result = await signInWithPopup(auth, googleProvider)
       const querySnapshot = await getDocs(query(collection(db, 'users'), where('id', '==', result.user.uid)))
       const user = querySnapshot.docs[0]?.data();
@@ -61,12 +67,15 @@ const Login = () => {
       }
     } catch (error) {
       console.log(error)
+    } finally {
+      setIsLoading(false)
     }
   }
 
   return (
     <>
       <Header />
+      {isLoading ?? <Loading />}
       <LoginContainer>
         <LoginContent>
           <LoginHeadline>Entre com sua conta</LoginHeadline>
@@ -96,6 +105,7 @@ const Login = () => {
           </CustomButton>
         </LoginContent>
       </LoginContainer>
+
     </>
   )
 }

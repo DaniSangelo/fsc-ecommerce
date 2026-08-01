@@ -10,8 +10,9 @@ import { AuthError, AuthErrorCodes, createUserWithEmailAndPassword } from "fireb
 import { auth, db } from "../../config/firebase.config";
 import { addDoc, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { UserContext } from "../../contexts/user.context";
+import Loading from "../../components/loading/loading.component";
 
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
 interface SignUpForm {
@@ -23,6 +24,7 @@ interface SignUpForm {
 }
 
 const SignUp = () => {
+  const [isLoading, setIsLoading] = useState(false)
   const { register, formState: { errors }, handleSubmit, watch, setError } = useForm<SignUpForm>({
     mode: "onSubmit",
   })
@@ -35,6 +37,7 @@ const SignUp = () => {
 
   const handleSubmitClick = async (data: SignUpForm) => {
     try {
+      setIsLoading(true)
       const userCredentials = await createUserWithEmailAndPassword(auth, data.email, data.password)
       await addDoc(collection(db, 'users'), {
         id: userCredentials.user.uid,
@@ -48,6 +51,8 @@ const SignUp = () => {
       if (_error.code === AuthErrorCodes.EMAIL_EXISTS) {
         return setError('email', { type: 'alreadyInUse', message: "Este email já está sendo utilizado" })
       }
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -56,6 +61,7 @@ const SignUp = () => {
   return (
     <>
       <Header />
+      {isLoading && <Loading />}
       <SignUpContainer>
         <SignUpContent>
           <SignUpHeadline> Crie sua conta</SignUpHeadline>
