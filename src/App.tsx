@@ -9,6 +9,7 @@ import { UserContext } from "./contexts/user.context"
 import { collection, getDocs, query, where } from "firebase/firestore"
 import { userConverter } from "./mapper/firestore.converter"
 import Loading from "./components/loading/loading.component"
+import Explore from "./pages/explore/explore.page"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
@@ -39,6 +40,7 @@ const App: FunctionComponent = () => {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/explore" element={<Explore />} />
       </Routes>
     </BrowserRouter>
   )
