@@ -1,4 +1,4 @@
-import { FunctionComponent, useContext } from "react"
+import { FunctionComponent, useContext, useState } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Home from "./pages/home/home.page"
 import Login from "./pages/login/login.page"
@@ -9,22 +9,28 @@ import { UserContext } from "./contexts/user.context"
 import { collection, getDocs, query, where } from "firebase/firestore"
 
 const App: FunctionComponent = () => {
+  const [isInitializing, setIsInitializing] = useState(true)
   const { isAuthenticated, loginUser, logoutUser } = useContext(UserContext)
 
   onAuthStateChanged(auth, async (user) => {
     const isSigningOut = isAuthenticated && !user
     if (isSigningOut) {
-      return logoutUser();
+      logoutUser();
+      return setIsInitializing(false)
     }
 
     const isSigningIn = !isAuthenticated && user
     if (isSigningIn) {
       const querySnapshot = await getDocs(query(collection(db, 'users'), where('id', '==', user.uid)))
       const userFromFirestore = querySnapshot.docs[0]?.data()
-      return loginUser(userFromFirestore as any)
+      loginUser(userFromFirestore as any)
+      return setIsInitializing(false)
     }
+
+    setIsInitializing(false)
   })
 
+  if (isInitializing) return null
   return (
     <BrowserRouter>
       <Routes>
