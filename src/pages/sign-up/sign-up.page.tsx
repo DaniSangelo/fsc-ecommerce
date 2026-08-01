@@ -12,11 +12,11 @@ import { addDoc, collection } from "firebase/firestore";
 
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
 interface SignUpForm {
-  nome: string;
-  sobrenome: string;
+  firstName: string;
+  lastName: string;
   email: string;
-  senha: string;
-  confirmarSenha: string;
+  password: string;
+  confirmPassword: string;
 }
 
 const SignUp = () => {
@@ -26,19 +26,19 @@ const SignUp = () => {
 
   const handleSubmitClick = async (data: SignUpForm) => {
     try {
-      const userCredentials = await createUserWithEmailAndPassword(auth, data.email, data.senha)
+      const userCredentials = await createUserWithEmailAndPassword(auth, data.email, data.password)
       await addDoc(collection(db, 'users'), {
         id: userCredentials.user.uid,
         email: userCredentials.user.email,
-        firstName: data.nome,
-        lastName: data.sobrenome,
+        firstName: data.firstName,
+        lastName: data.lastName,
       })
     } catch (error) {
       console.log(error)
     }
   }
 
-  const watchPassword = watch('senha')
+  const watchPassword = watch('password')
 
   return (
     <>
@@ -48,13 +48,13 @@ const SignUp = () => {
           <SignUpHeadline> Crie sua conta</SignUpHeadline>
           <SignUpInputContainer>
             <p>Nome</p>
-            <CustomInput hasError={!!errors.nome} {...register('nome', { required: true, })} />
-            {errors?.nome?.type === 'required' && <InputErrorMessage> Nome é obrigatório </InputErrorMessage>}
+            <CustomInput hasError={!!errors.firstName} {...register('firstName', { required: true, })} />
+            {errors?.firstName?.type === 'required' && <InputErrorMessage> Nome é obrigatório </InputErrorMessage>}
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Sobrenome</p>
-            <CustomInput hasError={!!errors.sobrenome} {...register('sobrenome', { required: true, })} />
-            {errors?.sobrenome?.type === 'required' && <InputErrorMessage> Sobrenome é obrigatório </InputErrorMessage>}
+            <CustomInput hasError={!!errors.lastName} {...register('lastName', { required: true, })} />
+            {errors?.lastName?.type === 'required' && <InputErrorMessage> Sobrenome é obrigatório </InputErrorMessage>}
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Email</p>
@@ -64,14 +64,14 @@ const SignUp = () => {
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Senha</p>
-            <CustomInput hasError={!!errors.senha} {...register('senha', { required: true, })} type='password' />
-            {errors?.senha?.type === 'required' && <InputErrorMessage> Senha é obrigatório </InputErrorMessage>}
+            <CustomInput hasError={!!errors.password} {...register('password', { required: true, })} type='password' />
+            {errors?.password?.type === 'required' && <InputErrorMessage> Senha é obrigatório </InputErrorMessage>}
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Confirme sua senha</p>
-            <CustomInput hasError={!!errors.confirmarSenha} {...register('confirmarSenha', { required: true, validate: (value) => { return value === watchPassword } })} type='password' />
-            {errors?.confirmarSenha?.type === 'required' && <InputErrorMessage> Confirmação de senha é obrigatória </InputErrorMessage>}
-            {errors?.confirmarSenha?.type === 'validate' && <InputErrorMessage> Senhas informadas não são iguais </InputErrorMessage>}
+            <CustomInput hasError={!!errors.confirmPassword} {...register('confirmPassword', { required: true, validate: (value) => { return value === watchPassword } })} type='password' />
+            {errors?.confirmPassword?.type === 'required' && <InputErrorMessage> Confirmação de senha é obrigatória </InputErrorMessage>}
+            {errors?.confirmPassword?.type === 'validate' && <InputErrorMessage> Senhas informadas não são iguais </InputErrorMessage>}
           </SignUpInputContainer>
           <CustomButton
             startIcon={<LoginIcon size={18} />}
