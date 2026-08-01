@@ -2,12 +2,12 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore"
 
 const firebaseConfig = {
-  apiKey: process.env.REACT_APP_FIREBASE_APIKEY,
-  authDomain: process.env.REACT_APP_FIREBASE_AUTHDOMAIN,
-  projectId: process.env.REACT_APP_FIREBASE_PROJECTID,
-  storageBucket: process.env.REACT_APP_FIREBASE_STORAGEBUCKET,
-  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGINGSENDERID,
-  appId: process.env.REACT_APP_FIREBASE_APPID,
+  apiKey: "AIzaSyBxOzehz5SI43f8KoR0k33WLr383Q-d1_c",
+  authDomain: "club-ecommerce-e3e78.firebaseapp.com",
+  projectId: "club-ecommerce-e3e78",
+  storageBucket: "club-ecommerce-e3e78.firebasestorage.app",
+  messagingSenderId: "882604888616",
+  appId: "1:882604888616:web:b774c6d9890f4b50949b1d"
 };
 
 export const app = initializeApp(firebaseConfig);
