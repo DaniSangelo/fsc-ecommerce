@@ -9,6 +9,9 @@ import InputErrorMessage from "../../components/input-error-message/input-error-
 import { AuthError, AuthErrorCodes, createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../../config/firebase.config";
 import { addDoc, collection } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
+import { useContext, useEffect } from "react";
+import { UserContext } from "../../contexts/user.context";
 
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
 interface SignUpForm {
@@ -23,6 +26,12 @@ const SignUp = () => {
   const { register, formState: { errors }, handleSubmit, watch, setError } = useForm<SignUpForm>({
     mode: "onSubmit",
   })
+  const navigate = useNavigate();
+  const { isAuthenticated } = useContext(UserContext)
+
+  useEffect(() => {
+    if (isAuthenticated) navigate('/')
+  }, [isAuthenticated])
 
   const handleSubmitClick = async (data: SignUpForm) => {
     try {

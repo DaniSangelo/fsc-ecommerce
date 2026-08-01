@@ -10,6 +10,9 @@ import validator from 'validator'
 import { AuthError, AuthErrorCodes, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth"
 import { auth, db, googleProvider } from "../../config/firebase.config"
 import { addDoc, collection, getDocs, query, where } from "firebase/firestore"
+import { useContext, useEffect } from "react"
+import { UserContext } from "../../contexts/user.context"
+import { useNavigate } from "react-router-dom"
 
 const GoogleIcon = BsGoogle as React.ComponentType<{ size?: number }>;
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
@@ -22,6 +25,13 @@ const Login = () => {
   const { formState: { errors }, handleSubmit, register, setError } = useForm<LoginForm>({
     mode: "onSubmit",
   })
+  const navigate = useNavigate();
+  const { isAuthenticated } = useContext(UserContext)
+
+  useEffect(() => {
+    if (isAuthenticated) navigate('/')
+  }, [isAuthenticated])
+
   const handleSubmitClick = async (data: LoginForm) => {
     try {
       await signInWithEmailAndPassword(auth, data.email, data.password)
@@ -45,7 +55,7 @@ const Login = () => {
           id: result.user.uid,
           email: result.user.email,
           firstName: displayName?.split(' ')[0],
-          lastName: displayName?.slice(displayName.indexOf(' ')+1),
+          lastName: displayName?.slice(displayName.indexOf(' ') + 1),
           provider: 'google',
         })
       }
