@@ -6,6 +6,9 @@ import { SignUpContainer, SignUpContent, SignUpHeadline, SignUpInputContainer } 
 import { FiLogIn } from "react-icons/fi"
 import validator from 'validator'
 import InputErrorMessage from "../../components/input-error-message/input-error-message.component";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { auth, db } from "../../config/firebase.config";
+import { addDoc, collection } from "firebase/firestore";
 
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
 interface SignUpForm {
@@ -21,8 +24,18 @@ const SignUp = () => {
     mode: "onSubmit",
   })
 
-  const handleSubmitClick = (data: SignUpForm) => {
-    console.log(data);
+  const handleSubmitClick = async (data: SignUpForm) => {
+    try {
+      const userCredentials = await createUserWithEmailAndPassword(auth, data.email, data.senha)
+      await addDoc(collection(db, 'users'), {
+        id: userCredentials.user.uid,
+        email: userCredentials.user.email,
+        firstName: data.nome,
+        lastName: data.sobrenome,
+      })
+    } catch (error) {
+      console.log(error)
+    }
   }
 
   const watchPassword = watch('senha')
