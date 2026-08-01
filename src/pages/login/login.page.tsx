@@ -45,7 +45,7 @@ const Login = () => {
           id: result.user.uid,
           email: result.user.email,
           firstName: displayName?.split(' ')[0],
-          lastName: displayName?.slice(displayName.indexOf(' ')),
+          lastName: displayName?.slice(displayName.indexOf(' ')+1),
           provider: 'google',
         })
       }
