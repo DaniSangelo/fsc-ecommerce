@@ -32,6 +32,7 @@ const SignUp = () => {
         email: userCredentials.user.email,
         firstName: data.firstName,
         lastName: data.lastName,
+        provider: 'firebase'
       })
     } catch (error) {
       const _error = error as AuthError

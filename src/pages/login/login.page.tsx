@@ -7,8 +7,9 @@ import { FiLogIn } from "react-icons/fi"
 import { useForm } from 'react-hook-form'
 import InputErrorMessage from "../../components/input-error-message/input-error-message.component"
 import validator from 'validator'
-import { AuthError, AuthErrorCodes, signInWithEmailAndPassword } from "firebase/auth"
-import { auth } from "../../config/firebase.config"
+import { AuthError, AuthErrorCodes, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth"
+import { auth, db, googleProvider } from "../../config/firebase.config"
+import { addDoc, collection, getDocs, query, where } from "firebase/firestore"
 
 const GoogleIcon = BsGoogle as React.ComponentType<{ size?: number }>;
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
@@ -32,13 +33,34 @@ const Login = () => {
     }
   }
 
+  const handleSignInWithGoogleClick = async () => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider)
+      const querySnapshot = await getDocs(query(collection(db, 'users'), where('id', '==', result.user.uid)))
+      const user = querySnapshot.docs[0]?.data();
+      if (!user) {
+        const displayName = result.user.displayName;
+
+        await addDoc(collection(db, 'users'), {
+          id: result.user.uid,
+          email: result.user.email,
+          firstName: displayName?.split(' ')[0],
+          lastName: displayName?.slice(displayName.indexOf(' ')),
+          provider: 'google',
+        })
+      }
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   return (
     <>
       <Header />
       <LoginContainer>
         <LoginContent>
           <LoginHeadline>Entre com sua conta</LoginHeadline>
-          <CustomButton startIcon={<GoogleIcon size={15} />}>
+          <CustomButton startIcon={<GoogleIcon size={15} />} onClick={handleSignInWithGoogleClick}>
             Entrar com sua conta Google
           </CustomButton>
           <LoginSubtitle>Ou entre com seu e-mail</LoginSubtitle>
