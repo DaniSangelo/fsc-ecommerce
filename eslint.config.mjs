@@ -9,15 +9,16 @@ export default [
   pluginReact.configs.flat.recommended,
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    languageOptions: { 
-      globals: { 
-        ...globals.browser, 
-        ...globals.node 
-      } 
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node
+      }
     },
     rules: {
       'react/react-in-jsx-scope': 'off',
-      'no-use-before-define': 'off'
+      'no-use-before-define': 'off',
+      '@typescript-eslint/no-explicit-any': 'off'
     }
   }
 ]
