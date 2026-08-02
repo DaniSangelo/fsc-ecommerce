@@ -7,13 +7,15 @@ interface CartContextInterface {
   products: CartProduct[]
   toggleCart: () => void;
   addProductToCart: (data: Product) => void;
+  totalCart: () => number;
 }
 
 export const CartContext = createContext<CartContextInterface>({
   isVisible: false,
   products: [],
   toggleCart: () => { },
-  addProductToCart: () => { }
+  addProductToCart: () => { },
+  totalCart: () => 0,
 })
 
 interface CartContextProps {
@@ -41,8 +43,12 @@ const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) 
     setProducts((prevState) => [...prevState, { ...product, quantity: 1 }])
   }
 
+  const totalCart = () => {
+    return products.reduce((acc, item) => acc + (item.price * item.quantity), 0) ?? 0;
+  }
+
   return (
-    <CartContext.Provider value={{ toggleCart, isVisible, products, addProductToCart }}>
+    <CartContext.Provider value={{ toggleCart, isVisible, products, addProductToCart, totalCart }}>
       {children}
     </CartContext.Provider>
   )
