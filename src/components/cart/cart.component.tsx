@@ -9,7 +9,7 @@ import { formatCurrency } from "../../utils/formatter";
 const CartCheck = BsCartCheck as React.ComponentType<{ size?: number }>;
 
 const Cart: FunctionComponent = () => {
-  const { isVisible, toggleCart, products, productsTotalPrice } = useContext(CartContext)
+  const { isVisible, toggleCart, products, productsTotalPrice, productsCount } = useContext(CartContext)
 
   const showTotalCartFormatted = () => {
     return formatCurrency(productsTotalPrice)
@@ -23,8 +23,15 @@ const Cart: FunctionComponent = () => {
         {products.map((product) => {
           return <CartItem key={product.id} product={product} />
         })}
-        <CartTotal>Total: {showTotalCartFormatted()} </CartTotal>
-        <CustomButton startIcon={<CartCheck />}> Ir para o checkout </CustomButton>
+        {
+          productsCount > 0 && (
+            <>
+              <CartTotal>Total: {showTotalCartFormatted()} </CartTotal>
+              <CustomButton startIcon={<CartCheck />}> Ir para o checkout </CustomButton>
+            </>
+          )
+        }
+        {productsCount === 0 && <p>Seu carrinho está vazio!</p>}
       </CartContent>
     </CartContainer>
   );
