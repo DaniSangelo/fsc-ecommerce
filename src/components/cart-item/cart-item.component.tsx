@@ -8,15 +8,24 @@ interface CartItemProp {
   product: CartProduct
 }
 
-const OutlinePlusIcon = AiOutlinePlus as React.ComponentType<{ size?: number }>;
-const OutlineMinusIcon = AiOutlineMinus as React.ComponentType<{ size?: number }>;
-const OutlineCloseIcon = AiOutlineClose as React.ComponentType<{ size?: number }>;
+type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
+const OutlinePlusIcon = AiOutlinePlus as React.ComponentType<IconProps>;
+const OutlineMinusIcon = AiOutlineMinus as React.ComponentType<IconProps>;
+const OutlineCloseIcon = AiOutlineClose as React.ComponentType<IconProps>;
 
 const CartItem: FunctionComponent<CartItemProp> = ({ product }) => {
-  const { removeProductFromCart } = useContext(CartContext)
+  const { removeProductFromCart, increaseProductQuantity, decreaseProductQuantity } = useContext(CartContext)
 
   const handleRemoveItemClick = () => {
     removeProductFromCart(product.id)
+  }
+
+  const handleIncreaseItemQuantityClick = () => {
+    increaseProductQuantity(product.id);
+  }
+
+  const handleDecreaseItemQuantityClick = () => {
+    decreaseProductQuantity(product.id);
   }
 
   return (
@@ -27,9 +36,9 @@ const CartItem: FunctionComponent<CartItemProp> = ({ product }) => {
         <p>{product.name}</p>
         <p>R$ {product.price}</p>
         <CartItemQuantity>
-          <OutlineMinusIcon />
+          <OutlineMinusIcon onClick={handleDecreaseItemQuantityClick} size={20} />
           <p>{product.quantity}</p>
-          <OutlinePlusIcon />
+          <OutlinePlusIcon onClick={handleIncreaseItemQuantityClick} size={20} />
         </CartItemQuantity>
       </CartItemInfo>
       <RemoveButton onClick={handleRemoveItemClick}>
