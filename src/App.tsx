@@ -10,6 +10,7 @@ import { collection, getDocs, query, where } from "firebase/firestore"
 import { userConverter } from "./mapper/firestore.converter"
 import Loading from "./components/loading/loading.component"
 import Explore from "./pages/explore/explore.page"
+import CategoryDetailsPage from "./pages/category-details/category-details.page"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
@@ -41,6 +42,7 @@ const App: FunctionComponent = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/explore" element={<Explore />} />
+        <Route path="/category/:id" element={<CategoryDetailsPage />} />
       </Routes>
     </BrowserRouter>
   )
