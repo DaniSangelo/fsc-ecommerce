@@ -11,6 +11,7 @@ import { userConverter } from "./mapper/firestore.converter"
 import Loading from "./components/loading/loading.component"
 import Explore from "./pages/explore/explore.page"
 import CategoryDetailsPage from "./pages/category-details/category-details.page"
+import Cart from "./components/cart/cart.component"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
@@ -44,6 +45,7 @@ const App: FunctionComponent = () => {
         <Route path="/explore" element={<Explore />} />
         <Route path="/category/:id" element={<CategoryDetailsPage />} />
       </Routes>
+      <Cart />
     </BrowserRouter>
   )
 }
