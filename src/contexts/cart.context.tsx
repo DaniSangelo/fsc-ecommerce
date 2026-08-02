@@ -29,6 +29,15 @@ const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) 
   }
 
   const addProductToCart = (product: Product) => {
+    const alreadyHasProduct = products.some((p) => p.id === product.id)
+    if (alreadyHasProduct) {
+      return setProducts((prevState) =>
+        prevState.map((prod) =>
+          prod.id === product.id
+            ? { ...prod, quantity: prod.quantity + 1 } : prod)
+      );
+    }
+
     setProducts((prevState) => [...prevState, { ...product, quantity: 1 }])
   }
 
