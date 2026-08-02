@@ -1,16 +1,19 @@
 import { createContext, FunctionComponent, ReactNode, useState } from "react";
 import CartProduct from "../types/cart.types";
+import Product from "../types/product.type";
 
 interface CartContextInterface {
   isVisible: boolean;
   products: CartProduct[]
   toggleCart: () => void;
+  addProductToCart: (data: Product) => void;
 }
 
 export const CartContext = createContext<CartContextInterface>({
   isVisible: false,
   products: [],
-  toggleCart: () => { }
+  toggleCart: () => { },
+  addProductToCart: () => { }
 })
 
 interface CartContextProps {
@@ -19,13 +22,18 @@ interface CartContextProps {
 
 const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) => {
   const [isVisible, setIsVisilbe] = useState(false);
-  const [products] = useState<CartProduct[]>([])
+  const [products, setProducts] = useState<CartProduct[]>([])
 
   const toggleCart = () => {
     setIsVisilbe((prevState) => !prevState)
   }
+
+  const addProductToCart = (product: Product) => {
+    setProducts((prevState) => [...prevState, { ...product, quantity: 1 }])
+  }
+
   return (
-    <CartContext.Provider value={{ toggleCart, isVisible, products }}>
+    <CartContext.Provider value={{ toggleCart, isVisible, products, addProductToCart }}>
       {children}
     </CartContext.Provider>
   )
