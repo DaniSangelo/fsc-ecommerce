@@ -9,11 +9,10 @@ import { formatCurrency } from "../../utils/formatter";
 const CartCheck = BsCartCheck as React.ComponentType<{ size?: number }>;
 
 const Cart: FunctionComponent = () => {
-  const { isVisible, toggleCart, products, totalCart } = useContext(CartContext)
+  const { isVisible, toggleCart, products, productsTotalPrice } = useContext(CartContext)
 
   const showTotalCartFormatted = () => {
-    const total = totalCart();
-    return formatCurrency(total)
+    return formatCurrency(productsTotalPrice)
   }
 
   return (

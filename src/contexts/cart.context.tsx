@@ -1,13 +1,13 @@
-import { createContext, FunctionComponent, ReactNode, useState } from "react";
+import { createContext, FunctionComponent, ReactNode, useMemo, useState } from "react";
 import CartProduct from "../types/cart.types";
 import Product from "../types/product.type";
 
 interface CartContextInterface {
   isVisible: boolean;
   products: CartProduct[]
+  productsTotalPrice: number;
   toggleCart: () => void;
   addProductToCart: (data: Product) => void;
-  totalCart: () => number;
   removeProductFromCart: (prodId: string) => void;
   increaseProductQuantity: (prodId: string) => void;
   decreaseProductQuantity: (prodId: string) => void;
@@ -18,7 +18,7 @@ export const CartContext = createContext<CartContextInterface>({
   products: [],
   toggleCart: () => { },
   addProductToCart: () => { },
-  totalCart: () => 0,
+  productsTotalPrice: 0,
   removeProductFromCart: () => { },
   increaseProductQuantity: () => { },
   decreaseProductQuantity: () => { },
@@ -49,9 +49,9 @@ const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) 
     setProducts((prevState) => [...prevState, { ...product, quantity: 1 }])
   }
 
-  const totalCart = () => {
-    return products.reduce((acc, item) => acc + (item.price * item.quantity), 0) ?? 0;
-  }
+  const productsTotalPrice = useMemo(() => {
+      return products.reduce((acc, item) => acc + (item.price * item.quantity), 0) ?? 0;
+    }, [products])
 
   const removeProductFromCart = (prodId: string) => {
     setProducts((products) => products.filter((prod) => prod.id !== prodId));
@@ -71,7 +71,7 @@ const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) 
   }
 
   return (
-    <CartContext.Provider value={{ toggleCart, isVisible, products, addProductToCart, totalCart, removeProductFromCart, increaseProductQuantity, decreaseProductQuantity }}>
+    <CartContext.Provider value={{ toggleCart, isVisible, products, addProductToCart, productsTotalPrice, removeProductFromCart, increaseProductQuantity, decreaseProductQuantity }}>
       {children}
     </CartContext.Provider>
   )
