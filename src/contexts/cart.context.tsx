@@ -1,4 +1,4 @@
-import { createContext, FunctionComponent, ReactNode, useMemo, useState } from "react";
+import { createContext, FunctionComponent, ReactNode, useEffect, useMemo, useState } from "react";
 import CartProduct from "../types/cart.types";
 import Product from "../types/product.type";
 
@@ -32,7 +32,17 @@ interface CartContextProps {
 
 const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) => {
   const [isVisible, setIsVisilbe] = useState(false);
-  const [products, setProducts] = useState<CartProduct[]>([])
+  const [products, setProducts] = useState<CartProduct[]>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem('cartProducts');
+      return saved ? JSON.parse(saved) : [];
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('cartProducts', JSON.stringify(products))
+  }, [products])
 
   const toggleCart = () => {
     setIsVisilbe((prevState) => !prevState)
