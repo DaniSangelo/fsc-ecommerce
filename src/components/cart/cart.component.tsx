@@ -5,14 +5,21 @@ import { BsCartCheck } from 'react-icons/bs'
 import { CartContext } from "../../contexts/cart.context";
 import CartItem from "../cart-item/cart-item.component";
 import { formatCurrency } from "../../utils/formatter";
+import { useNavigate } from "react-router-dom";
 
 const CartCheck = BsCartCheck as React.ComponentType<{ size?: number }>;
 
 const Cart: FunctionComponent = () => {
   const { isVisible, toggleCart, products, productsTotalPrice, productsCount } = useContext(CartContext)
+  const navigate = useNavigate()
 
   const showTotalCartFormatted = () => {
     return formatCurrency(productsTotalPrice)
+  }
+
+  const goToCheckoutClick = () => {
+    navigate('/checkout');
+    toggleCart();
   }
 
   return (
@@ -27,7 +34,7 @@ const Cart: FunctionComponent = () => {
           productsCount > 0 && (
             <>
               <CartTotal>Total: {showTotalCartFormatted()} </CartTotal>
-              <CustomButton startIcon={<CartCheck />}> Ir para o checkout </CustomButton>
+              <CustomButton startIcon={<CartCheck />} onClick={goToCheckoutClick}> Ir para o checkout </CustomButton>
             </>
           )
         }

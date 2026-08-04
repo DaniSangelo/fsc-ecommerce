@@ -12,6 +12,7 @@ import Loading from "./components/loading/loading.component"
 import Explore from "./pages/explore/explore.page"
 import CategoryDetailsPage from "./pages/category-details/category-details.page"
 import Cart from "./components/cart/cart.component"
+import CheckoutPage from "./pages/checkout/checkout.page"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
@@ -44,6 +45,7 @@ const App: FunctionComponent = () => {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/explore" element={<Explore />} />
         <Route path="/category/:id" element={<CategoryDetailsPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
       </Routes>
       <Cart />
     </BrowserRouter>
