@@ -6,11 +6,17 @@ import { CartContext } from "../../contexts/cart.context";
 import CartItem from "../cart-item/cart-item.component";
 import { formatCurrency } from "../../utils/formatter";
 import { useNavigate } from "react-router-dom";
+import { useAppSelector } from "../../hooks/redux.hooks";
+import { useDispatch } from "react-redux";
+import { toggleCart } from "../../store/reducers/cart/cart.actions";
 
 const CartCheck = BsCartCheck as React.ComponentType<{ size?: number }>;
 
 const Cart: FunctionComponent = () => {
-  const { isVisible, toggleCart, products, productsTotalPrice, productsCount } = useContext(CartContext)
+  const { products, isVisible } = useAppSelector(state => state.cartReducer)
+  const { productsTotalPrice, productsCount } = useContext(CartContext)
+
+  const dispatch = useDispatch()
   const navigate = useNavigate()
 
   const showTotalCartFormatted = () => {
@@ -19,12 +25,16 @@ const Cart: FunctionComponent = () => {
 
   const goToCheckoutClick = () => {
     navigate('/checkout');
-    toggleCart();
+    dispatch(toggleCart());
+  }
+
+  const handleToggleCartEscapeArea = () => {
+    dispatch(toggleCart());
   }
 
   return (
     <CartContainer isVisible={isVisible}>
-      <CartEscapeArea onClick={toggleCart} />
+      <CartEscapeArea onClick={handleToggleCartEscapeArea} />
       <CartContent>
         <CartTitle> Seu carrinho </CartTitle>
         {products.map((product) => {

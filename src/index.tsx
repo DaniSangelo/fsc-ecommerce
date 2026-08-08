@@ -4,7 +4,6 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import CategoryContextProvider from './contexts/category.context';
-import CartContextProvider from './contexts/cart.context';
 import { Provider } from 'react-redux';
 import store from './store/store';
 
@@ -15,9 +14,7 @@ root.render(
   <React.StrictMode>
     <Provider store={store}>
       <CategoryContextProvider>
-        <CartContextProvider>
-          <App />
-        </CartContextProvider>
+        <App />
       </CategoryContextProvider>
     </Provider>
   </React.StrictMode>

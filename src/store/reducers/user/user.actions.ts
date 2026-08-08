@@ -1,6 +1,6 @@
 import User from "../../../types/user.type";
 import type { UnknownAction } from "redux";
-import UserActionTypes from "./action.types";
+import UserActionTypes from "./user-action.types";
 
 interface LoginUserAction extends UnknownAction {
   type: typeof UserActionTypes.LOGIN,
