@@ -10,9 +10,9 @@ import { AuthError, AuthErrorCodes, createUserWithEmailAndPassword } from "fireb
 import { auth, db } from "../../config/firebase.config";
 import { addDoc, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
-import { useContext, useEffect, useState } from "react";
-import { UserContext } from "../../contexts/user.context";
+import { useEffect, useState } from "react";
 import Loading from "../../components/loading/loading.component";
+import { useSelector } from "react-redux";
 
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
 interface SignUpForm {
@@ -29,7 +29,7 @@ const SignUp = () => {
     mode: "onSubmit",
   })
   const navigate = useNavigate();
-  const { isAuthenticated } = useContext(UserContext)
+  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
 
   useEffect(() => {
     if (isAuthenticated) navigate('/')

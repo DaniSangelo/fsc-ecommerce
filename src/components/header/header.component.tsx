@@ -2,16 +2,17 @@ import { useNavigate } from 'react-router-dom';
 import { HeaderContainer, HeaderItem, HeaderItems, HeaderTitle } from './header.styles';
 import { BsCart3 } from 'react-icons/bs'
 import { useContext } from 'react';
-import { UserContext } from '../../contexts/user.context';
+import { CartContext } from '../../contexts/cart.context';
+import { useDispatch, useSelector } from 'react-redux';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../config/firebase.config';
-import { CartContext } from '../../contexts/cart.context';
 
 const CartIcon = BsCart3 as React.ComponentType<{ size?: number }>;
 
 const Header = () => {
-  const { isAuthenticated } = useContext(UserContext)
+  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
   const {toggleCart, productsCount } = useContext(CartContext)
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
   const handleLoginClick = () => {
@@ -30,6 +31,11 @@ const Header = () => {
     navigate('/explore')
   }
 
+  const handleSignOutClick = () => {
+    dispatch({ type: 'LOGOUT_USER' })
+    signOut(auth)
+  }
+
   return (
     <HeaderContainer>
       <HeaderTitle onClick={handleLogoClick}>CLUB CLOTHING</HeaderTitle>
@@ -43,7 +49,7 @@ const Header = () => {
         )
         }
         {isAuthenticated && (
-          <HeaderItem onClick={() => signOut(auth)}>Sair</HeaderItem>
+          <HeaderItem onClick={handleSignOutClick}>Sair</HeaderItem>
         )
         }
         <HeaderItem onClick={toggleCart}>

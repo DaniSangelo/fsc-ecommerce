@@ -1,15 +1,15 @@
-import { FunctionComponent, ReactNode, useContext, useEffect } from "react";
-import { UserContext } from "../../contexts/user.context";
+import { FunctionComponent, ReactNode, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/header/header.component";
 import Loading from "../../components/loading/loading.component";
+import { useSelector } from "react-redux";
 
 interface AuthenticationProps {
   children?: ReactNode
 }
 
 const Authentication: FunctionComponent<AuthenticationProps> = ({ children }) => {
-  const { isAuthenticated } = useContext(UserContext)
+  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
   const navigate = useNavigate()
 
   useEffect(() => {

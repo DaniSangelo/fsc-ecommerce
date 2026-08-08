@@ -1,11 +1,10 @@
-import { FunctionComponent, useContext, useState } from "react"
+import { FunctionComponent, useEffect, useState } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Home from "./pages/home/home.page"
 import Login from "./pages/login/login.page"
 import SignUp from "./pages/sign-up/sign-up.page"
 import { onAuthStateChanged } from "firebase/auth"
 import { auth, db } from "./config/firebase.config"
-import { UserContext } from "./contexts/user.context"
 import { collection, getDocs, query, where } from "firebase/firestore"
 import { userConverter } from "./mapper/firestore.converter"
 import Loading from "./components/loading/loading.component"
@@ -15,28 +14,32 @@ import Cart from "./components/cart/cart.component"
 import CheckoutPage from "./pages/checkout/checkout.page"
 import Authentication from "./guards/authentication/authentication.guard"
 import PaymentConfirmationPage from "./pages/payment-confirmation/payment-confirmation.page"
+import { useDispatch, useSelector } from "react-redux"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
-  const { isAuthenticated, loginUser, logoutUser } = useContext(UserContext)
+  const dispatch = useDispatch()
+  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
 
-  onAuthStateChanged(auth, async (user) => {
-    const isSigningOut = isAuthenticated && !user
-    if (isSigningOut) {
-      logoutUser();
-      return setIsInitializing(false)
-    }
-
-    const isSigningIn = !isAuthenticated && user
-    if (isSigningIn) {
-      const querySnapshot = await getDocs(query(collection(db, 'users').withConverter(userConverter), where('id', '==', user.uid)))
-      const userFromFirestore = querySnapshot.docs[0]?.data()
-      loginUser(userFromFirestore as any)
-      return setIsInitializing(false)
-    }
-
-    setIsInitializing(false)
-  })
+  useEffect(() => {
+    onAuthStateChanged(auth, async (user) => {
+      const isSigningOut = isAuthenticated && !user
+      if (isSigningOut) {
+        dispatch({ type: 'LOGOUT_USER' })
+        return setIsInitializing(false)
+      }
+  
+      const isSigningIn = !isAuthenticated && user
+      if (isSigningIn) {
+        const querySnapshot = await getDocs(query(collection(db, 'users').withConverter(userConverter), where('id', '==', user.uid)))
+        const userFromFirestore = querySnapshot.docs[0]?.data()
+        dispatch({ type: 'LOGIN_USER', payload: userFromFirestore })
+        return setIsInitializing(false)
+      }
+  
+      setIsInitializing(false)
+    })
+  }, [dispatch])
 
   if (isInitializing) return <Loading />
   return (
