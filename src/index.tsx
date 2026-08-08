@@ -15,11 +15,9 @@ root.render(
   <React.StrictMode>
     <Provider store={store}>
       <CategoryContextProvider>
-        <CategoryContextProvider>
-          <CartContextProvider>
-            <App />
-          </CartContextProvider>
-        </CategoryContextProvider>
+        <CartContextProvider>
+          <App />
+        </CartContextProvider>
       </CategoryContextProvider>
     </Provider>
   </React.StrictMode>
