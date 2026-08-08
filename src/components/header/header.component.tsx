@@ -6,6 +6,7 @@ import { CartContext } from '../../contexts/cart.context';
 import { useDispatch, useSelector } from 'react-redux';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../config/firebase.config';
+import { logoutUser } from '../../store/reducers/user/user.action';
 
 const CartIcon = BsCart3 as React.ComponentType<{ size?: number }>;
 
@@ -32,7 +33,7 @@ const Header = () => {
   }
 
   const handleSignOutClick = () => {
-    dispatch({ type: 'LOGOUT_USER' })
+    dispatch(logoutUser())
     signOut(auth)
   }
 

@@ -15,6 +15,7 @@ import CheckoutPage from "./pages/checkout/checkout.page"
 import Authentication from "./guards/authentication/authentication.guard"
 import PaymentConfirmationPage from "./pages/payment-confirmation/payment-confirmation.page"
 import { useDispatch, useSelector } from "react-redux"
+import { loginUser, logoutUser } from "./store/reducers/user/user.action"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
@@ -25,7 +26,7 @@ const App: FunctionComponent = () => {
     onAuthStateChanged(auth, async (user) => {
       const isSigningOut = isAuthenticated && !user
       if (isSigningOut) {
-        dispatch({ type: 'LOGOUT_USER' })
+        dispatch(logoutUser())
         return setIsInitializing(false)
       }
   
@@ -33,7 +34,7 @@ const App: FunctionComponent = () => {
       if (isSigningIn) {
         const querySnapshot = await getDocs(query(collection(db, 'users').withConverter(userConverter), where('id', '==', user.uid)))
         const userFromFirestore = querySnapshot.docs[0]?.data()
-        dispatch({ type: 'LOGIN_USER', payload: userFromFirestore })
+        dispatch(loginUser(userFromFirestore))
         return setIsInitializing(false)
       }
   
