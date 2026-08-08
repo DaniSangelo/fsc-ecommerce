@@ -5,7 +5,9 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import CategoryContextProvider from './contexts/category.context';
 import { Provider } from 'react-redux';
-import store from './store/store';
+import { persistedStore, store } from './store/store';
+// @ts-expect-error has no support for typescript
+import { PersistGate } from 'redux-persist/integration/react'
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -13,9 +15,11 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <Provider store={store}>
-      <CategoryContextProvider>
-        <App />
-      </CategoryContextProvider>
+      <PersistGate persistor={persistedStore}>
+        <CategoryContextProvider>
+          <App />
+        </CategoryContextProvider>
+      </PersistGate>
     </Provider>
   </React.StrictMode>
 );
