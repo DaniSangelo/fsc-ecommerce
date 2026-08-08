@@ -1,25 +1,23 @@
 import { useNavigate } from 'react-router-dom';
 import { HeaderContainer, HeaderItem, HeaderItems, HeaderTitle } from './header.styles';
 import { BsCart3 } from 'react-icons/bs'
-import { useContext } from 'react';
-import { CartContext } from '../../contexts/cart.context';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../config/firebase.config';
 import { useAppSelector } from '../../hooks/redux.hooks';
 import { toggleCart } from '../../store/reducers/cart/cart.actions';
 import { useDispatch } from 'react-redux';
+import { selectProductsCount } from '../../store/reducers/cart/cart-selectors';
 
 const CartIcon = BsCart3 as React.ComponentType<{ size?: number }>;
 
 const Header = () => {
   const { isAuthenticated } = useAppSelector((rootReducer) => rootReducer.userReducer)
-  const { productsCount } = useContext(CartContext)
+  const productsCount = useAppSelector(selectProductsCount);
   const dispatch = useDispatch();
 
   const handleCartClick = () => {
     dispatch(toggleCart())
   }
-
 
   const navigate = useNavigate();
   const handleLoginClick = () => {
@@ -54,9 +52,10 @@ const Header = () => {
           </>
         )
         }
-        {isAuthenticated && (
-          <HeaderItem onClick={handleSignOutClick}>Sair</HeaderItem>
-        )
+        {
+          isAuthenticated && (
+            <HeaderItem onClick={handleSignOutClick}>Sair</HeaderItem>
+          )
         }
         <HeaderItem onClick={handleCartClick}>
           <CartIcon size={25} />

@@ -1,20 +1,21 @@
-import { FunctionComponent, useContext } from "react";
+import { FunctionComponent } from "react";
 import { CartContainer, CartContent, CartEscapeArea, CartTitle, CartTotal } from "./cart.styles";
 import CustomButton from "../custom-button/custom-button.component";
 import { BsCartCheck } from 'react-icons/bs'
-import { CartContext } from "../../contexts/cart.context";
 import CartItem from "../cart-item/cart-item.component";
 import { formatCurrency } from "../../utils/formatter";
 import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "../../hooks/redux.hooks";
 import { useDispatch } from "react-redux";
 import { toggleCart } from "../../store/reducers/cart/cart.actions";
+import { selectProductsCount, selectProductsTotalPrice } from "../../store/reducers/cart/cart-selectors";
 
 const CartCheck = BsCartCheck as React.ComponentType<{ size?: number }>;
 
 const Cart: FunctionComponent = () => {
   const { products, isVisible } = useAppSelector(state => state.cartReducer)
-  const { productsTotalPrice, productsCount } = useContext(CartContext)
+  const productsTotalPrice = useAppSelector(selectProductsTotalPrice);
+  const productsCount = useAppSelector(selectProductsCount);
 
   const dispatch = useDispatch()
   const navigate = useNavigate()
