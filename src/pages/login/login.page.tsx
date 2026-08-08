@@ -13,7 +13,7 @@ import { addDoc, collection, getDocs, query, where } from "firebase/firestore"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import Loading from "../../components/loading/loading.component"
-import { useSelector } from "react-redux"
+import { useAppSelector } from "../../hooks/redux.hooks"
 
 const GoogleIcon = BsGoogle as React.ComponentType<{ size?: number }>;
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
@@ -28,11 +28,11 @@ const Login = () => {
     mode: "onSubmit",
   })
   const navigate = useNavigate();
-  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
+  const { isAuthenticated } = useAppSelector((rootReducer) => rootReducer.userReducer)
 
   useEffect(() => {
     if (isAuthenticated) navigate('/')
-  }, [isAuthenticated])
+  }, [isAuthenticated, navigate])
 
   const handleSubmitClick = async (data: LoginForm) => {
     try {

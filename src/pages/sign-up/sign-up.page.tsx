@@ -12,7 +12,7 @@ import { addDoc, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Loading from "../../components/loading/loading.component";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "../../hooks/redux.hooks";
 
 const LoginIcon = FiLogIn as React.ComponentType<{ size?: number }>;
 interface SignUpForm {
@@ -29,11 +29,11 @@ const SignUp = () => {
     mode: "onSubmit",
   })
   const navigate = useNavigate();
-  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
+  const { isAuthenticated } = useAppSelector((rootReducer) => rootReducer.userReducer)
 
   useEffect(() => {
     if (isAuthenticated) navigate('/')
-  }, [isAuthenticated])
+  }, [isAuthenticated, navigate])
 
   const handleSubmitClick = async (data: SignUpForm) => {
     try {

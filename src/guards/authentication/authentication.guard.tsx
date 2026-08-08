@@ -2,14 +2,14 @@ import { FunctionComponent, ReactNode, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/header/header.component";
 import Loading from "../../components/loading/loading.component";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "../../hooks/redux.hooks";
 
 interface AuthenticationProps {
   children?: ReactNode
 }
 
 const Authentication: FunctionComponent<AuthenticationProps> = ({ children }) => {
-  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
+  const { isAuthenticated } = useAppSelector((rootReducer) => rootReducer.userReducer)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const Authentication: FunctionComponent<AuthenticationProps> = ({ children }) =>
         navigate('/login')
       }, 4000)
     }
-  }, [isAuthenticated])
+  }, [isAuthenticated, navigate])
 
   if (!isAuthenticated) {
     return <>

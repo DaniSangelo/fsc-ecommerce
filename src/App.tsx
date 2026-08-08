@@ -14,32 +14,31 @@ import Cart from "./components/cart/cart.component"
 import CheckoutPage from "./pages/checkout/checkout.page"
 import Authentication from "./guards/authentication/authentication.guard"
 import PaymentConfirmationPage from "./pages/payment-confirmation/payment-confirmation.page"
-import { useDispatch, useSelector } from "react-redux"
-import { loginUser, logoutUser } from "./store/reducers/user/user.action"
+import { loginUser, logoutUser } from "./store/reducers/user/user.actions"
+import { useAppDispatch } from "./hooks/redux.hooks"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
-  const dispatch = useDispatch()
-  const { isAuthenticated } = useSelector((rootReducer: any) => rootReducer.userReducer)
+  const dispatch = useAppDispatch()
 
   useEffect(() => {
-    onAuthStateChanged(auth, async (user) => {
-      const isSigningOut = isAuthenticated && !user
-      if (isSigningOut) {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
         dispatch(logoutUser())
-        return setIsInitializing(false)
+        setIsInitializing(false)
+        return
       }
-  
-      const isSigningIn = !isAuthenticated && user
-      if (isSigningIn) {
+
+      try {
         const querySnapshot = await getDocs(query(collection(db, 'users').withConverter(userConverter), where('id', '==', user.uid)))
         const userFromFirestore = querySnapshot.docs[0]?.data()
-        dispatch(loginUser(userFromFirestore))
-        return setIsInitializing(false)
+        if (userFromFirestore) dispatch(loginUser(userFromFirestore))
+      } finally {
+        setIsInitializing(false)
       }
-  
-      setIsInitializing(false)
     })
+
+    return unsubscribe
   }, [dispatch])
 
   if (isInitializing) return <Loading />
