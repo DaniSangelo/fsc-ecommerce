@@ -1,11 +1,12 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Header from "../../components/header/header.component";
 import { PaymentConfirmationContainer, PaymentConfirmationContent } from "./payment-confirmation.styles";
-import {AiOutlineCheckCircle, AiOutlineCloseCircle, AiOutlineHome} from 'react-icons/ai'
+import { AiOutlineCheckCircle, AiOutlineCloseCircle, AiOutlineHome } from 'react-icons/ai';
 import Colors from "../../theme/theme.colors";
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import CustomButton from "../../components/custom-button/custom-button.component";
-import { CartContext } from "../../contexts/cart.context";
+import { useDispatch } from "react-redux";
+import { clearCartProducts } from "../../store/reducers/cart/cart.actions";
 
 type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
 const AiOutlineCheckCircleIcon = AiOutlineCheckCircle as React.ComponentType<IconProps>;
@@ -13,14 +14,14 @@ const AiOutlineCloseCircleIcon = AiOutlineCloseCircle as React.ComponentType<Ico
 const AiOutlineHomeIcon = AiOutlineHome as React.ComponentType<IconProps>;
 
 const PaymentConfirmationPage = () => {
-  const { clearProducts } = useContext(CartContext)
+  const dispacth = useDispatch()
   const [searchParams] = useSearchParams()
   const status = searchParams.get('success')
   const navigate = useNavigate()
 
   useEffect(() => {
     if (status === 'true') {
-      clearProducts()
+      dispacth(clearCartProducts());
     }
   }, [status])
 

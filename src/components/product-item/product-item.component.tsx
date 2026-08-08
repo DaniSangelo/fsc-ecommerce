@@ -4,7 +4,7 @@ import { ProductContainer, ProductImage, ProductInfo } from "./product-item.styl
 import CustomButton from "../custom-button/custom-button.component";
 import { BsCartPlus } from "react-icons/bs";
 import { useDispatch } from "react-redux";
-import { addProduct } from "../../store/reducers/cart/cart.actions";
+import { addProductToCart } from "../../store/reducers/cart/cart.actions";
 interface ProductItemProps {
   product: Product
 }
@@ -15,7 +15,7 @@ const ProductItem: FunctionComponent<ProductItemProps> = ({ product }) => {
   const dispatch = useDispatch()
 
   const handleAddToCartClick = () => {
-    dispatch(addProduct(product))
+    dispatch(addProductToCart(product))
   }
 
   return (

@@ -13,9 +13,9 @@ const initialState: InitialState = {
 
 const cartReducer = (state = initialState, action: any) => {
   switch (action.type) {
-    case CartActionTypes.TOGGLECART:
+    case CartActionTypes.TOGGLE_CART:
       return { ...state, isVisible: !state.isVisible }
-    case CartActionTypes.ADDPRODUCT: {
+    case CartActionTypes.ADD_PRODUCT_TO_CART: {
       const product = action.payload;
       const alreadyHasProduct = state.products.some((p) => p.id === product.id)
 
@@ -32,6 +32,34 @@ const cartReducer = (state = initialState, action: any) => {
 
       return { ...state, products: [...state.products, { ...product, quantity: 1 }] }
     }
+    case CartActionTypes.REMOVE_PRODUCT_FROM_CART: {
+      return {
+        ...state,
+        products: state.products.filter((prod) => prod.id !== action.payload)
+      }
+    }
+    case CartActionTypes.INCREASE_CART_PRODUCT_QTY:
+      return {
+        ...state,
+        products: state.products.map((prod) => prod.id === action.payload ? { ...prod, quantity: prod.quantity + 1 } : prod)
+      }
+    case CartActionTypes.DECREASE_CART_PRODUCT_QTY: {
+      const products = state.products.map((prod) => prod.id === action.payload ? { ...prod, quantity: prod.quantity - 1 } : prod)
+      const productQtyIsZero = products.find((prod) => prod.id === action.payload && prod.quantity - 1 <= 0)
+
+      if (productQtyIsZero) {
+        return {
+          ...state,
+          products: state.products.filter((prod) => prod.id !== action.payload)
+        }
+      }
+      return {...state, products}
+    }
+    case CartActionTypes.CLEAR_CART_PRODUCTS:
+      return {
+        ...state,
+        products: []
+      }
     default:
       return state
   }

@@ -1,8 +1,9 @@
-import { FunctionComponent, useContext } from "react";
+import { FunctionComponent } from "react";
 import { CartItemContainer, CartItemImage, CartItemInfo, CartItemQuantity, RemoveButton } from "./cart-item.styles";
 import CartProduct from "../../types/cart.types";
 import { AiOutlinePlus, AiOutlineMinus, AiOutlineClose } from 'react-icons/ai'
-import { CartContext } from "../../contexts/cart.context";
+import { useDispatch } from "react-redux";
+import { decreaseCartProductQty, increaseCartProductQty, removeProductFromCart } from "../../store/reducers/cart/cart.actions";
 
 interface CartItemProp {
   product: CartProduct
@@ -14,18 +15,18 @@ const OutlineMinusIcon = AiOutlineMinus as React.ComponentType<IconProps>;
 const OutlineCloseIcon = AiOutlineClose as React.ComponentType<IconProps>;
 
 const CartItem: FunctionComponent<CartItemProp> = ({ product }) => {
-  const { removeProductFromCart, increaseProductQuantity, decreaseProductQuantity } = useContext(CartContext)
+  const dispatch = useDispatch();
 
   const handleRemoveItemClick = () => {
-    removeProductFromCart(product.id)
+    dispatch(removeProductFromCart(product.id))
   }
 
   const handleIncreaseItemQuantityClick = () => {
-    increaseProductQuantity(product.id);
+    dispatch(increaseCartProductQty(product.id));
   }
 
   const handleDecreaseItemQuantityClick = () => {
-    decreaseProductQuantity(product.id);
+    dispatch(decreaseCartProductQty(product.id));
   }
 
   return (
