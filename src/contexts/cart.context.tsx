@@ -12,6 +12,7 @@ interface CartContextInterface {
   removeProductFromCart: (prodId: string) => void;
   increaseProductQuantity: (prodId: string) => void;
   decreaseProductQuantity: (prodId: string) => void;
+  clearProducts: () => void;
 }
 
 export const CartContext = createContext<CartContextInterface>({
@@ -24,6 +25,7 @@ export const CartContext = createContext<CartContextInterface>({
   removeProductFromCart: () => { },
   increaseProductQuantity: () => { },
   decreaseProductQuantity: () => { },
+  clearProducts: () => { },
 })
 
 interface CartContextProps {
@@ -62,8 +64,8 @@ const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) 
   }
 
   const productsTotalPrice = useMemo(() => {
-      return products.reduce((acc, item) => acc + (item.price * item.quantity), 0) ?? 0;
-    }, [products])
+    return products.reduce((acc, item) => acc + (item.price * item.quantity), 0) ?? 0;
+  }, [products])
 
   const removeProductFromCart = (prodId: string) => {
     setProducts((products) => products.filter((prod) => prod.id !== prodId));
@@ -82,12 +84,16 @@ const CartContextProvider: FunctionComponent<CartContextProps> = ({ children }) 
     }
   }
 
+  const clearProducts = () => {
+    setProducts([])
+  }
+
   const productsCount = useMemo(() => {
     return products.reduce((acc, item) => acc + item.quantity, 0) ?? 0;
   }, [products])
 
   return (
-    <CartContext.Provider value={{ toggleCart, isVisible, products, addProductToCart, productsTotalPrice, removeProductFromCart, increaseProductQuantity, decreaseProductQuantity, productsCount }}>
+    <CartContext.Provider value={{ toggleCart, isVisible, products, addProductToCart, productsTotalPrice, removeProductFromCart, increaseProductQuantity, decreaseProductQuantity, productsCount, clearProducts }}>
       {children}
     </CartContext.Provider>
   )
