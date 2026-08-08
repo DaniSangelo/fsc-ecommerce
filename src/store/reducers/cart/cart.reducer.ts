@@ -45,7 +45,7 @@ const cartReducer = (state = initialState, action: any) => {
       }
     case CartActionTypes.DECREASE_CART_PRODUCT_QTY: {
       const products = state.products.map((prod) => prod.id === action.payload ? { ...prod, quantity: prod.quantity - 1 } : prod)
-      const productQtyIsZero = products.find((prod) => prod.id === action.payload && prod.quantity - 1 <= 0)
+      const productQtyIsZero = state.products.find((prod) => prod.id === action.payload && prod.quantity - 1 <= 0)
 
       if (productQtyIsZero) {
         return {
