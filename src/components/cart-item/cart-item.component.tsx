@@ -37,12 +37,12 @@ const CartItem: FunctionComponent<CartItemProp> = ({ product }) => {
         <p>{product.name}</p>
         <p>R$ {product.price}</p>
         <CartItemQuantity>
-          <OutlineMinusIcon onClick={handleDecreaseItemQuantityClick} size={20} />
+          <OutlineMinusIcon onClick={handleDecreaseItemQuantityClick} size={20} aria-label={`Decrease quantity of ${product.name}`}/>
           <p>{product.quantity}</p>
-          <OutlinePlusIcon onClick={handleIncreaseItemQuantityClick} size={20} />
+          <OutlinePlusIcon onClick={handleIncreaseItemQuantityClick} size={20} aria-label={`Increase quantity of ${product.name}`}/>
         </CartItemQuantity>
       </CartItemInfo>
-      <RemoveButton onClick={handleRemoveItemClick}>
+      <RemoveButton onClick={handleRemoveItemClick} aria-label={`Remove ${product.name} from the cart`}>
         <OutlineCloseIcon size={25} />
       </RemoveButton>
     </CartItemContainer>

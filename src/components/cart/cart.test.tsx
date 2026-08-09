@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event"
 import { renderWithRedux } from "../../helpers/test.helpers"
 import Cart from "./cart.component"
 
@@ -49,5 +50,34 @@ describe('Cart', () => {
 
     getByText('Seu carrinho está vazio!')
     expect(queryByText('Ir para o checkout')).toBeNull()
+  })
+
+  it('should increase product qty on increase click', () => {
+    const { getByLabelText, getByText } = renderWithRedux(<Cart />, {
+      preloadedState: {
+        cartReducer: {
+          products: [
+            {
+              id: '1',
+              imageUrl: 'image_product_url',
+              name: 'Notebook lenovo',
+              price: 1000,
+              quantity: 3
+            },
+            {
+              id: '2',
+              imageUrl: 'image_product_url',
+              name: 'Mouse logitech',
+              price: 100,
+              quantity: 2
+            }
+          ]
+        }
+      } as any
+    })
+
+    const increaseButton = getByLabelText('Increase quantity of Notebook lenovo')
+    userEvent.click(increaseButton)
+    getByText('4')
   })
 })
