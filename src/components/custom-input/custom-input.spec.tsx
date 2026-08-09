@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react'
 import CustomInput from './custom-input.component'
 import Colors from '../../theme/theme.colors'
+import userEvent from '@testing-library/user-event'
 
 describe('Custom input', () => {
 
@@ -18,5 +19,12 @@ describe('Custom input', () => {
     expect(input).toHaveStyle({
       border: `none`
     })
+  })
+
+  it('should change value when user types', () => {
+    const { getByDisplayValue, getByPlaceholderText } = render(<CustomInput placeholder='Lorem ipsum' hasError={false}/>)
+    const input = getByPlaceholderText('Lorem ipsum')
+    userEvent.type(input, 'Dolor sit')
+    getByDisplayValue('Dolor sit')
   })
 })
