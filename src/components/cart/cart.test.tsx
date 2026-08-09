@@ -1,0 +1,40 @@
+import { renderWithRedux } from "../../helpers/test.helpers"
+import Cart from "./cart.component"
+
+const mockNavigate = jest.fn()
+jest.mock('react-router-dom', () => {
+  return {
+    useNavigate: () => mockNavigate
+  }
+})
+
+describe('Cart', () => {
+  it('should show correctly cart products', () => {
+    const { getByText } = renderWithRedux(<Cart />, {
+      preloadedState: {
+        cartReducer: {
+          products: [
+            {
+              id: '1',
+              imageUrl: 'image_product_url',
+              name: 'Notebook lenovo',
+              price: 1000,
+              quantity: 3
+            },
+            {
+              id: '2',
+              imageUrl: 'image_product_url',
+              name: 'Mouse logitech',
+              price: 100,
+              quantity: 2
+            },
+          ]
+        }
+      } as any
+    })
+    getByText(/notebook lenovo/i)
+    getByText('R$ 1000')
+    getByText(/mouse logitech/i)
+    getByText('R$ 100')
+  })
+})
