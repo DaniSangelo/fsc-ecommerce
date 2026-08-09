@@ -7,7 +7,7 @@ import { formatCurrency } from "../../utils/formatter";
 import axios from "axios";
 import Loading from "../loading/loading.component";
 import { useAppSelector } from "../../hooks/redux.hooks";
-import { selectProductsTotalPrice } from "../../store/reducers/cart/cart-selectors";
+import { selectProductsTotalPrice } from "../../store/toolkit/cart/cart-selectors";
 
 const BsBagCheckIcon = BsBagCheck as React.ComponentType<{ size?: number }>;
 
@@ -19,7 +19,7 @@ const Checkout = () => {
   const handleFinishPurchaseClick = async () => {
     try {
       setIsLoading(true)
-      const {data} = await axios.post(`${process.env.REACT_APP_API_URL!}/create-checkout-session`, {
+      const { data } = await axios.post(`${process.env.REACT_APP_API_URL!}/create-checkout-session`, {
         products
       })
 

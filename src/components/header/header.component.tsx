@@ -5,7 +5,7 @@ import { signOut } from 'firebase/auth';
 import { auth } from '../../config/firebase.config';
 import { useAppSelector } from '../../hooks/redux.hooks';
 import { useDispatch } from 'react-redux';
-import { selectProductsCount } from '../../store/reducers/cart/cart-selectors';
+import { selectProductsCount } from '../../store/toolkit/cart/cart-selectors';
 import { logoutUser } from '../../store/toolkit/user/user.slice'
 import { toggleCart } from '../../store/toolkit/cart/cart.slice';
 
