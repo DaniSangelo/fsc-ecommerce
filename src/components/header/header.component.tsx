@@ -7,6 +7,7 @@ import { useAppSelector } from '../../hooks/redux.hooks';
 import { toggleCart } from '../../store/reducers/cart/cart.actions';
 import { useDispatch } from 'react-redux';
 import { selectProductsCount } from '../../store/reducers/cart/cart-selectors';
+import { logoutUser } from '../../store/toolkit/user/user.slice'
 
 const CartIcon = BsCart3 as React.ComponentType<{ size?: number }>;
 
@@ -37,6 +38,7 @@ const Header = () => {
   }
 
   const handleSignOutClick = async () => {
+    dispatch(logoutUser())
     await signOut(auth)
   }
 

@@ -32,7 +32,7 @@ const Login = () => {
 
   useEffect(() => {
     if (isAuthenticated) navigate('/')
-  }, [isAuthenticated, navigate])
+  }, [isAuthenticated])
 
   const handleSubmitClick = async (data: LoginForm) => {
     try {

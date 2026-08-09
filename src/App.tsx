@@ -14,8 +14,8 @@ import Cart from "./components/cart/cart.component"
 import CheckoutPage from "./pages/checkout/checkout.page"
 import Authentication from "./guards/authentication/authentication.guard"
 import PaymentConfirmationPage from "./pages/payment-confirmation/payment-confirmation.page"
-import { loginUser, logoutUser } from "./store/reducers/user/user.actions"
 import { useAppDispatch } from "./hooks/redux.hooks"
+import { loginUser, logoutUser } from "./store/toolkit/user/user.slice"
 
 const App: FunctionComponent = () => {
   const [isInitializing, setIsInitializing] = useState(true)
