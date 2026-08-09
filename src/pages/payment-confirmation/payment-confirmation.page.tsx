@@ -6,7 +6,7 @@ import Colors from "../../theme/theme.colors";
 import { useEffect } from "react";
 import CustomButton from "../../components/custom-button/custom-button.component";
 import { useDispatch } from "react-redux";
-import { clearCartProducts } from "../../store/reducers/cart/cart.actions";
+import { clearCartProducts } from "../../store/toolkit/cart/cart.slice";
 
 type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
 const AiOutlineCheckCircleIcon = AiOutlineCheckCircle as React.ComponentType<IconProps>;
