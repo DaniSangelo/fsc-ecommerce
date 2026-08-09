@@ -12,5 +12,11 @@ describe('Custom input', () => {
     })
   })
 
-
+  it('should render with error if hasError is false', () => {
+    const { getByPlaceholderText } = render(<CustomInput placeholder='Lorem ipsum' hasError={false}/>)
+    const input = getByPlaceholderText('Lorem ipsum')
+    expect(input).toHaveStyle({
+      border: `none`
+    })
+  })
 })
