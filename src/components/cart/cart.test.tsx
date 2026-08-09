@@ -81,7 +81,7 @@ describe('Cart', () => {
     getByText('4')
   })
 
-  it('should decrease product qty on increase click', () => {
+  it('should decrease product qty on decrease click', () => {
     const { getByLabelText, getByText } = renderWithRedux(<Cart />, {
       preloadedState: {
         cartReducer: {
@@ -108,5 +108,56 @@ describe('Cart', () => {
     const decreaseButton = getByLabelText('Decrease quantity of Notebook lenovo')
     userEvent.click(decreaseButton)
     getByText('2')
+  })
+
+  it('should remove product from cart on decrease click if qty is <= 1', () => {
+    const { getByLabelText, queryByText } = renderWithRedux(<Cart />, {
+      preloadedState: {
+        cartReducer: {
+          products: [
+            {
+              id: '1',
+              imageUrl: 'image_product_url',
+              name: 'Notebook lenovo',
+              price: 1000,
+              quantity: 1
+            },
+          ]
+        }
+      } as any
+    })
+
+    const decreaseButton = getByLabelText('Decrease quantity of Notebook lenovo')
+    userEvent.click(decreaseButton)
+    expect(queryByText('Notebook lenovo')).toBeNull()
+  })
+
+  it('should remove product from cart on remove button click', () => {
+    const { getByLabelText, queryByText } = renderWithRedux(<Cart />, {
+      preloadedState: {
+        cartReducer: {
+          products: [
+            {
+              id: '1',
+              imageUrl: 'image_product_url',
+              name: 'Notebook lenovo',
+              price: 1000,
+              quantity: 3
+            },
+            {
+              id: '2',
+              imageUrl: 'image_product_url',
+              name: 'Mouse logitech',
+              price: 100,
+              quantity: 22
+            }
+          ]
+        }
+      } as any
+    })
+
+    const removeButton = getByLabelText('Remove Notebook lenovo from the cart')
+    userEvent.click(removeButton)
+    expect(queryByText('Notebook lenovo')).toBeNull()
   })
 })
