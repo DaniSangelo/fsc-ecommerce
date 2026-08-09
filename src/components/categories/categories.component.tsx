@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import CategoryItem from '../category-item/category-item.component';
-import { CategoriesContainer, CategoriesContent } from './category.styles';
+import { CategoriesContainer, CategoriesContent } from './categories.styles';
 import Loading from "../../components/loading/loading.component";
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '../../hooks/redux.hooks';
