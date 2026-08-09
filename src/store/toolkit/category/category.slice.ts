@@ -1,0 +1,52 @@
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { getDocs, collection } from "firebase/firestore";
+import { db } from "../../../config/firebase.config";
+import { categoryConverter } from "../../../mapper/firestore.converter";
+import Category from "../../../types/category.type";
+
+export const fetchCategories = createAsyncThunk('categories/fetch', async () => {
+  const categoriesFromFirestore: Category[] = [];
+  const querySnapshot = await getDocs(collection(db, 'categories').withConverter(categoryConverter));
+
+  querySnapshot.forEach((doc) => {
+    categoriesFromFirestore.push(doc.data())
+  })
+
+  /*
+    This is the payload that will be set to 'success' action
+  */
+  return categoriesFromFirestore;
+})
+
+interface InitialState {
+  categories: Category[]
+  isLoading: boolean
+}
+
+const initialState: InitialState = {
+  categories: [],
+  isLoading: false,
+}
+
+const categorySlice = createSlice({
+  name: 'category',
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    // start execution
+    builder.addCase(fetchCategories.pending, (state) => {
+      state.isLoading = true;
+    })
+    //success
+    builder.addCase(fetchCategories.fulfilled, (state, action) => {
+      state.categories = action.payload
+      state.isLoading = false;
+    })
+    //failure
+    builder.addCase(fetchCategories.rejected, (state) => {
+      state.isLoading = false;
+    })
+  }
+})
+
+export default categorySlice.reducer

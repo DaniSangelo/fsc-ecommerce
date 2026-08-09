@@ -3,8 +3,8 @@ import CategoryItem from '../category-item/category-item.component';
 import { CategoriesContainer, CategoriesContent } from './category.styles';
 import Loading from "../../components/loading/loading.component";
 import { useDispatch } from 'react-redux';
-import { fetchCategories } from '../../store/reducers/category/category.actions';
 import { useAppSelector } from '../../hooks/redux.hooks';
+import { fetchCategories } from '../../store/toolkit/category/category.slice';
 
 const Categories = () => {
   const { isLoading: isCategoriesLoading, categories } = useAppSelector((rootReducer) => rootReducer.categoryReducer)
