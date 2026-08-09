@@ -9,29 +9,60 @@ jest.mock('react-router-dom', () => {
 })
 
 describe('Header', () => {
-  let baseState: any;
+  let baseUserState: any;
+  let baseCartState: any;
+
   beforeEach(() => {
-    baseState = {
+    baseUserState = {
       userReducer: {
         isAuthenticated: false,
       }
     } as any;
+
+    baseCartState = {
+      cartReducer: {
+        products: [
+          {
+            id: '1',
+            imageUrl: 'image_product_url',
+            name: 'Notebook lenovo',
+            price: 1000,
+            quantity: 3
+          },
+          {
+            id: '2',
+            imageUrl: 'image_product_url',
+            name: 'Mouse logitech',
+            price: 100,
+            quantity: 2
+          },
+        ]
+      } as any
+    }
   });
-  
+
   it('should show sign out button if user is authenticated', () => {
-    baseState.userReducer.isAuthenticated = true
+    baseUserState.userReducer.isAuthenticated = true
     const { getByText } = renderWithRedux(<Header />, {
-      preloadedState: baseState
+      preloadedState: baseUserState
     })
     getByText('Sair')
   })
 
   it('should show sign in and sign up button if user is not authenticated', () => {
-    baseState.userReducer.isAuthenticated = false
+    baseUserState.userReducer.isAuthenticated = false
     const { getByText } = renderWithRedux(<Header />, {
-      preloadedState: baseState,
+      preloadedState: baseUserState,
     })
     getByText('Criar conta')
     getByText('Login')
+  })
+
+  it('should show correct cart products count', () => {
+
+    const { getByText } = renderWithRedux(<Header />, {
+      preloadedState: baseCartState,
+    })
+    getByText('5')
   })
 })
