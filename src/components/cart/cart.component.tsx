@@ -7,8 +7,8 @@ import { formatCurrency } from "../../utils/formatter";
 import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "../../hooks/redux.hooks";
 import { useDispatch } from "react-redux";
-import { toggleCart } from "../../store/reducers/cart/cart.actions";
 import { selectProductsCount, selectProductsTotalPrice } from "../../store/reducers/cart/cart-selectors";
+import { toggleCart } from "../../store/toolkit/cart/cart.slice";
 
 const CartCheck = BsCartCheck as React.ComponentType<{ size?: number }>;
 
@@ -29,13 +29,13 @@ const Cart: FunctionComponent = () => {
     dispatch(toggleCart());
   }
 
-  const handleToggleCartEscapeArea = () => {
+  const handleEscapeAreaClick  = () => {
     dispatch(toggleCart());
   }
 
   return (
     <CartContainer isVisible={isVisible}>
-      <CartEscapeArea onClick={handleToggleCartEscapeArea} />
+      <CartEscapeArea onClick={handleEscapeAreaClick } />
       <CartContent>
         <CartTitle> Seu carrinho </CartTitle>
         {products.map((product) => {

@@ -3,7 +3,7 @@ import { CartItemContainer, CartItemImage, CartItemInfo, CartItemQuantity, Remov
 import CartProduct from "../../types/cart.types";
 import { AiOutlinePlus, AiOutlineMinus, AiOutlineClose } from 'react-icons/ai'
 import { useDispatch } from "react-redux";
-import { decreaseCartProductQty, increaseCartProductQty, removeProductFromCart } from "../../store/reducers/cart/cart.actions";
+import { decreaseCartProductQty, increaseCartProductQty, removeProductFromCart } from "../../store/toolkit/cart/cart.slice";
 
 interface CartItemProp {
   product: CartProduct

@@ -4,10 +4,10 @@ import { BsCart3 } from 'react-icons/bs'
 import { signOut } from 'firebase/auth';
 import { auth } from '../../config/firebase.config';
 import { useAppSelector } from '../../hooks/redux.hooks';
-import { toggleCart } from '../../store/reducers/cart/cart.actions';
 import { useDispatch } from 'react-redux';
 import { selectProductsCount } from '../../store/reducers/cart/cart-selectors';
 import { logoutUser } from '../../store/toolkit/user/user.slice'
+import { toggleCart } from '../../store/toolkit/cart/cart.slice';
 
 const CartIcon = BsCart3 as React.ComponentType<{ size?: number }>;
 
