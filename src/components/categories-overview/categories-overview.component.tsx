@@ -1,14 +1,17 @@
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import { Container } from "./categories-overview.styles";
-import { CategoryContext } from "../../contexts/category.context";
 import CategoryOverview from "../category-overview/category-overview.component";
 import Loading from "../loading/loading.component";
+import { useAppSelector } from "../../hooks/redux.hooks";
+import { fetchCategories } from "../../store/reducers/category/category.actions";
+import { useDispatch } from "react-redux";
 
 const CategoriesOverview = () => {
-  const { categories, fetchCategories, isLoading } = useContext(CategoryContext)
+  const { categories, isLoading } = useAppSelector((rootReducer) => rootReducer.categoryReducer)
+  const dispatch = useDispatch()
 
   useEffect(() => {
-    fetchCategories()
+    dispatch(fetchCategories() as any)
   }, [])
 
   if (isLoading) return <Loading />

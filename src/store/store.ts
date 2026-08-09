@@ -8,6 +8,7 @@ import storage from 'redux-persist/lib/storage' // defaults to localStorage for 
 import persistReducer from 'redux-persist/es/persistReducer';
 // @ts-expect-error has no support for typescript
 import persistStore from 'redux-persist/es/persistStore'
+import { thunk } from 'redux-thunk';
 
 const persistConfig = {
   key: 'root',
@@ -18,6 +19,6 @@ const persistConfig = {
 const persistedRootReducer: typeof rootReducer = persistReducer(persistConfig, rootReducer)
 
 export type RootState = ReturnType<typeof rootReducer>
-export const store = createStore(persistedRootReducer, undefined, applyMiddleware(logger))
+export const store = createStore(persistedRootReducer, undefined, applyMiddleware(thunk, logger))
 export const persistedStore = persistStore(store)
 export type AppDispatch = typeof store.dispatch
