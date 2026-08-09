@@ -37,4 +37,17 @@ describe('Cart', () => {
     getByText(/mouse logitech/i)
     getByText('R$ 100')
   })
+
+  it('should show message for empty cart', () => {
+    const { getByText, queryByText } = renderWithRedux(<Cart />, {
+      preloadedState: {
+        cartReducer: {
+          products: []
+        }
+      } as any
+    })
+
+    getByText('Seu carrinho está vazio!')
+    expect(queryByText('Ir para o checkout')).toBeNull()
+  })
 })
