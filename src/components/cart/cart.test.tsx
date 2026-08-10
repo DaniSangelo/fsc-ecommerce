@@ -79,6 +79,7 @@ describe('Cart', () => {
     const increaseButton = getByLabelText('Increase quantity of Notebook lenovo')
     userEvent.click(increaseButton)
     getByText('4')
+    getByText('Total: R$ 4.200,00')
   })
 
   it('should decrease product qty on decrease click', () => {
@@ -108,6 +109,7 @@ describe('Cart', () => {
     const decreaseButton = getByLabelText('Decrease quantity of Notebook lenovo')
     userEvent.click(decreaseButton)
     getByText('2')
+    getByText('Total: R$ 25.000,00')
   })
 
   it('should remove product from cart on decrease click if qty is <= 1', () => {
