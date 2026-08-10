@@ -4,6 +4,7 @@ import CartProduct from "../../types/cart.types";
 import { AiOutlinePlus, AiOutlineMinus, AiOutlineClose } from 'react-icons/ai'
 import { useDispatch } from "react-redux";
 import { decreaseCartProductQty, increaseCartProductQty, removeProductFromCart } from "../../store/toolkit/cart/cart.slice";
+import { formatCurrency } from "../../utils/formatter";
 
 interface CartItemProp {
   product: CartProduct
@@ -35,7 +36,7 @@ const CartItem: FunctionComponent<CartItemProp> = ({ product }) => {
 
       <CartItemInfo>
         <p>{product.name}</p>
-        <p>R$ {product.price}</p>
+        <p>{formatCurrency(product.price)}</p>
         <CartItemQuantity>
           <OutlineMinusIcon onClick={handleDecreaseItemQuantityClick} size={20} aria-label={`Decrease quantity of ${product.name}`}/>
           <p>{product.quantity}</p>
