@@ -34,9 +34,9 @@ describe('Cart', () => {
       } as any
     })
     getByText(/notebook lenovo/i)
-    getByText('R$ 1000')
+    getByText('R$ 1.000,00')
     getByText(/mouse logitech/i)
-    getByText('R$ 100')
+    getByText('R$ 100,00')
   })
 
   it('should show message for empty cart', () => {
@@ -99,7 +99,7 @@ describe('Cart', () => {
               imageUrl: 'image_product_url',
               name: 'Mouse logitech',
               price: 100,
-              quantity: 22
+              quantity: 3
             }
           ]
         }
@@ -109,7 +109,7 @@ describe('Cart', () => {
     const decreaseButton = getByLabelText('Decrease quantity of Notebook lenovo')
     userEvent.click(decreaseButton)
     getByText('2')
-    getByText('Total: R$ 25.000,00')
+    getByText('Total: R$ 2.300,00')
   })
 
   it('should remove product from cart on decrease click if qty is <= 1', () => {
