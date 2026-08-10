@@ -17,7 +17,7 @@ export const renderWithRedux = (component: React.ReactElement, {
   store?: any
 }
 ) => {
-  const Wrapper = ({ children }: { children: React.ReactElement }) => (
+  const Wrapper = ({ children }: { children?: React.ReactNode }) => (
     <Provider store={store}>
       {children}
     </Provider>
