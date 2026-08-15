@@ -1,46 +1,84 @@
-# Getting Started with Create React App
+# Club Clothing
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern e-commerce storefront for browsing clothing collections, managing a shopping cart, authenticating users, and starting a secure checkout flow.
+
+## Features
+
+- Browse product categories and their products
+- Explore the full catalog and view category details
+- Add, remove, and update item quantities in the shopping cart
+- Persist the cart between sessions with Redux Persist
+- Create an account or sign in with email/password or Google
+- Restrict checkout to authenticated users
+- Redirect customers to an external checkout session and show the payment result
+
+## Tech Stack
+
+- React 19 and TypeScript
+- React Router
+- Redux Toolkit, React Redux, and Redux Persist
+- Firebase Authentication and Cloud Firestore
+- Styled Components
+- React Hook Form and Validator
+- Axios
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or later
+- Yarn
+- A running checkout API that exposes `POST /create-checkout-session`
+
+### Installation
+
+1. Clone the repository and enter the project directory.
+
+2. Install dependencies:
+
+   ```bash
+   yarn install
+   ```
+
+3. Create a `.env` file in the project root and set the URL of the checkout API:
+
+   ```env
+   REACT_APP_API_URL=http://localhost:3001
+   ```
+
+4. Start the development server:
+
+   ```bash
+   yarn start
+   ```
+
+The application will be available at [http://localhost:3000](http://localhost:3000).
 
 ## Available Scripts
 
-In the project directory, you can run:
+| Command | Description |
+| --- | --- |
+| `yarn start` | Runs the application in development mode. |
+| `yarn test` | Starts the test runner in watch mode. |
+| `yarn build` | Creates an optimized production build in `build/`. |
 
-### `yarn start`
+## Backend and Firebase
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Firebase is used for authentication and product/user data stored in Cloud Firestore. The checkout button sends the cart contents to `${REACT_APP_API_URL}/create-checkout-session`; configure this environment variable to point to a compatible payment backend before testing checkout.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Project Structure
 
-### `yarn test`
+```text
+src/
+├── components/   # Reusable UI components
+├── config/       # Firebase and environment configuration
+├── guards/       # Route protection
+├── pages/        # Application pages
+├── store/        # Redux store, slices, and selectors
+├── types/        # TypeScript models
+└── utils/        # Shared utilities
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## License
 
-### `yarn build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+This project is intended for educational purposes.
