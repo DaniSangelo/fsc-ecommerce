@@ -20,4 +20,66 @@ describe('Sign up page', () => {
     getByText('Senha é obrigatório')
     getByText('E-mail é obrigatório')
   })
+
+  it('should show error when filling an invalid email', async () => {
+    const { getByText, findByText, getByPlaceholderText } = renderWithRedux(<SignUp />, {})
+    const emailInput = getByPlaceholderText(/digite seu e-mail/i)
+    userEvent.type(emailInput, 'invalid_email.com')
+    const submitButton = getByText('Criar conta', { selector: 'button'});
+    userEvent.click(submitButton)
+
+    await findByText(/E-mail inválido/i)
+  })
+
+  it('should show error when password and confirmation password are different', async () => {
+    const { getByText, findByText, getByPlaceholderText } = renderWithRedux(<SignUp />, {})
+    const passwordInput = getByPlaceholderText(/digite sua senha/i)
+    const passwordConfirmationInput = getByPlaceholderText(/digite novamente sua senha/i)
+    
+    userEvent.type(passwordInput, 'invalid_email.com')
+    userEvent.type(passwordConfirmationInput, '123456.com')
+
+    const submitButton = getByText('Criar conta', { selector: 'button'});
+    userEvent.click(submitButton)
+
+    await findByText(/Senhas informadas não são iguais/i)
+  })
+
+  it('should show error when no filling confirmation password field', async () => {
+    const { getByText, findByText, getByPlaceholderText } = renderWithRedux(<SignUp />, {})
+    const passwordInput = getByPlaceholderText(/digite sua senha/i)
+    const _passwoordConfirmationInput = getByPlaceholderText(/digite novamente sua senha/i)
+    
+    userEvent.type(passwordInput, 'invalid_email.com')
+    userEvent.type(_passwoordConfirmationInput, '')
+
+    const submitButton = getByText('Criar conta', { selector: 'button'});
+    userEvent.click(submitButton)
+
+    await findByText(/Confirmação de senha é obrigatória/i)
+  })
+
+  it('should show error when password field is < 6', async () => {
+    const { getByText, findByText, getByPlaceholderText } = renderWithRedux(<SignUp />, {})
+    const passwordInput = getByPlaceholderText(/digite sua senha/i)
+    
+    userEvent.type(passwordInput, 'inv')
+
+    const submitButton = getByText('Criar conta', { selector: 'button'});
+    userEvent.click(submitButton)
+
+    await findByText(/Senha precisa ter no mínimo seis caracteres/i)
+  })
+
+  it('should show error when password field is < 6', async () => {
+    const { getByText, findByText, getByPlaceholderText } = renderWithRedux(<SignUp />, {})
+    const passwordInput = getByPlaceholderText(/digite sua senha/i)
+    
+    userEvent.type(passwordInput, 'inv')
+
+    const submitButton = getByText('Criar conta', { selector: 'button'});
+    userEvent.click(submitButton)
+
+    await findByText(/Senha precisa ter no mínimo seis caracteres/i)
+  })
 })
