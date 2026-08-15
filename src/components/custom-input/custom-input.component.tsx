@@ -7,7 +7,7 @@ interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const CustomInput: FunctionComponent<CustomInputProps> = ({ hasError, ...rest }) => {
   return (
-    <CustomInputContainer {...rest} hasError={hasError} />
+    <CustomInputContainer {...rest} $hasError={hasError} />
   );
 }
 
