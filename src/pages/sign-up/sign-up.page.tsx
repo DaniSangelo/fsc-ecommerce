@@ -77,20 +77,20 @@ const SignUp = () => {
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Email</p>
-            <CustomInput hasError={!!errors.email} {...register('email', { required: true, validate: (value) => { return validator.isEmail(value) } })} />
+            <CustomInput placeholder="Digite seu e-mail" hasError={!!errors.email} {...register('email', { required: true, validate: (value) => { return validator.isEmail(value) } })} />
             {errors?.email?.type === 'required' && <InputErrorMessage> E-mail é obrigatório </InputErrorMessage>}
             {errors?.email?.type === 'validate' && <InputErrorMessage> E-mail inválido </InputErrorMessage>}
             {errors?.email?.type === 'alreadyInUse' && <InputErrorMessage> {errors?.email?.message} </InputErrorMessage>}
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Senha</p>
-            <CustomInput hasError={!!errors.password} {...register('password', { required: true, minLength: 6 })} type='password' />
+            <CustomInput placeholder="Digite sua senha" hasError={!!errors.password} {...register('password', { required: true, minLength: 6 })} type='password' />
             {errors?.password?.type === 'required' && <InputErrorMessage> Senha é obrigatório </InputErrorMessage>}
             {errors?.password?.type === 'minLength' && <InputErrorMessage> Senha precisa ter no mínimo seis caracteres </InputErrorMessage>}
           </SignUpInputContainer>
           <SignUpInputContainer>
             <p>Confirme sua senha</p>
-            <CustomInput hasError={!!errors.confirmPassword} {...register('confirmPassword', { required: true, minLength: 6, validate: (value) => { return value === watchPassword } })} type='password' />
+            <CustomInput placeholder="Digite novamente sua senha" hasError={!!errors.confirmPassword} {...register('confirmPassword', { required: true, minLength: 6, validate: (value) => { return value === watchPassword } })} type='password' />
             {errors?.confirmPassword?.type === 'required' && <InputErrorMessage> Confirmação de senha é obrigatória </InputErrorMessage>}
             {errors?.confirmPassword?.type === 'validate' && <InputErrorMessage> Senhas informadas não são iguais </InputErrorMessage>}
           </SignUpInputContainer>
